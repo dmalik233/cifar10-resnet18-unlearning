@@ -1,8 +1,8 @@
 # Machine Unlearning on CIFAR-10 (ResNet-18): Output vs. Latent Space Audits
 
-An empirical study and PyTorch implementation of Class-Level Machine Unlearning on CIFAR-10 (forgetting class 3: cat) using a ResNet-18 backbone. This repository builds on my earlier [MNIST Unlearning project](https://github.com/dmalik233/MNIST-Unlearning), scaling the same evaluation pipeline from a small 4-layer CNN to a deeper residual network on CIFAR-10.
+An empirical study and PyTorch implementation of class-level machine unlearning on CIFAR-10 (forgetting class 3, cat) using a ResNet-18 backbone. This repository builds on my earlier [MNIST Unlearning repo](https://github.com/dmalik233/MNIST-Unlearning), scaling the same evaluation pipeline from a small 4-layer CNN to ResNet-18 on CIFAR-10.
 
-Like the MNIST study, this project looks at why output-space metrics alone can be misleading when evaluating unlearning. Methods like Gradient Ascent (0.8% test forget accuracy) and Bad Teacher Distillation (0.9% test forget accuracy) successfully suppress `cat` predictions at the output layer, but leave the underlying feature representations in the backbone largely intact.
+Like the MNIST study, this project looks at why output-space metrics alone can be misleading when evaluating unlearning. Methods like Gradient Ascent (0.8% test forget accuracy) and Bad Teacher distillation (0.9% test forget accuracy) successfully suppress `cat` predictions at the output layer, but leave the underlying feature representations in the backbone largely intact.
 
 These baselines are compared against Fisher Information Pruning (including an ablation between Hard Pruning and Synaptic Reset, plus random pruning controls) and all checkpoints are evaluated across three tests:
 
